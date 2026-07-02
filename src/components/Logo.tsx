@@ -4,7 +4,7 @@ type LogoProps = {
   markColor?: string;
 };
 
-// Монограмма LA — Limaudio. Угловатые формы «L» и «A» с общей диагональю.
+// Монограмма LA — Limaudio. Слева «L», справа «A» с диагональной ногой и скосом.
 export default function Logo({
   withText = true,
   className = "",
@@ -15,20 +15,22 @@ export default function Logo({
       <svg
         width="34"
         height="34"
-        viewBox="0 0 120 120"
+        viewBox="0 0 360 360"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-label="Limaudio"
         role="img"
       >
-        {/* L */}
-        <path d="M16 12 H42 V80 H60 V108 H16 Z" fill={markColor} />
-        {/* A — левая нога */}
-        <path d="M74 12 H98 L70 108 H46 Z" fill={markColor} />
-        {/* A — правая нога */}
-        <path d="M74 12 H98 L108 108 H84 L70 40 Z" fill={markColor} />
-        {/* вырез внутри A (цвет фона имитируем прозрачностью через evenodd на группе не выйдет — делаем перекладину) */}
-        <rect x="66" y="70" width="26" height="15" fill={markColor} />
+        <g fill={markColor}>
+          {/* L — стойка */}
+          <path d="M40 50 H125 V310 H40 Z" />
+          {/* L — опора / общий низ */}
+          <path d="M40 250 H320 V310 H40 Z" />
+          {/* A — правая стойка со скосом */}
+          <path d="M250 50 H298 L320 74 V310 H250 Z" />
+          {/* A — диагональная нога */}
+          <path d="M250 95 L250 165 L215 250 L150 250 Z" />
+        </g>
       </svg>
       {withText && (
         <span className="font-heading text-lg font-semibold tracking-[0.32em] text-brand-white">

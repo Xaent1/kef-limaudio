@@ -31,9 +31,11 @@ function Hero() {
             </h1>
           </Reveal>
           <Reveal delay={160}>
-            <p className="mt-6 max-w-md font-body text-lg text-brand-gray">
-              Премиальная акустика KEF с фирменной технологией Uni-Q. Подбираем,
-              доставляем и настраиваем систему под ключ — вам остаётся только слушать.
+            <p className="mt-6 max-w-lg font-body text-lg text-brand-gray">
+              Подберём акустику KEF под вашу комнату и бюджет, привезём и настроим.
+              А дальше ваш личный специалист остаётся на связи{" "}
+              <span className="text-brand-white">навсегда</span> — поможет обновить
+              систему, подключить новое устройство и ответит на любой вопрос.
             </p>
           </Reveal>
           <Reveal delay={240}>
@@ -55,9 +57,9 @@ function Hero() {
           </Reveal>
           <Reveal delay={320}>
             <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3 font-body text-sm text-brand-gray">
-              <span className="flex items-center gap-2"><Icon name="shield" className="h-4 w-4 text-brand-white" /> Гарантия производителя</span>
-              <span className="flex items-center gap-2"><Icon name="truck" className="h-4 w-4 text-brand-white" /> Доставка по РФ</span>
-              <span className="flex items-center gap-2"><Icon name="tune" className="h-4 w-4 text-brand-white" /> Настройка под ключ</span>
+              <span className="flex items-center gap-2"><Icon name="tune" className="h-4 w-4 text-brand-white" /> Подбор под комнату</span>
+              <span className="flex items-center gap-2"><Icon name="infinity" className="h-4 w-4 text-brand-white" /> Специалист навсегда</span>
+              <span className="flex items-center gap-2"><Icon name="shield" className="h-4 w-4 text-brand-white" /> Официальная гарантия</span>
             </div>
           </Reveal>
         </div>
@@ -76,6 +78,66 @@ function Hero() {
             <p className="font-heading text-2xl font-semibold text-brand-white">Uni-Q</p>
             <p className="font-body text-xs text-brand-gray">12-е поколение драйвера</p>
           </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------- Value band (второй экран) ---------------- */
+function ValueBand() {
+  const values = [
+    {
+      icon: "tune" as const,
+      title: "Персональный подбор",
+      desc: "Инженер подберёт систему под площадь комнаты, акустику и бюджет — без переплат за то, что вам не нужно.",
+    },
+    {
+      icon: "infinity" as const,
+      title: "Пожизненная поддержка специалиста",
+      desc: "Ваш личный эксперт остаётся на связи навсегда: поможет обновить систему, подключить новое устройство и ответит на любой вопрос — хоть через год, хоть через пять.",
+    },
+    {
+      icon: "support" as const,
+      title: "Помощь с выбором и настройкой",
+      desc: "Проконсультируем перед покупкой, привезём, установим и откалибруем звук. И подскажем, как развивать систему дальше.",
+    },
+  ];
+  return (
+    <section className="border-t border-brand-pattern/40 py-20">
+      <div className="container-x">
+        <Reveal className="max-w-3xl">
+          <p className="heading-tracked text-xs text-brand-gray">Больше, чем магазин</p>
+          <h2 className="mt-4 font-heading text-3xl font-semibold leading-tight text-brand-white sm:text-4xl">
+            Не просто продаём — сопровождаем ваш звук всю жизнь
+          </h2>
+          <p className="mt-4 font-body text-brand-gray">
+            Мы подбираем акустику под вас и остаёмся рядом после покупки. С Limaudio
+            у вас всегда есть специалист, который поможет с настройкой, выбором и
+            обновлением системы.
+          </p>
+        </Reveal>
+        <div className="mt-12 grid gap-6 lg:grid-cols-3">
+          {values.map((v, i) => (
+            <Reveal key={v.title} delay={i * 110}>
+              <div className="flex h-full flex-col rounded-2xl border border-brand-pattern bg-white/[0.02] p-8 transition hover:border-brand-gray/60 hover:bg-white/[0.04]">
+                <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-white text-brand-black">
+                  <Icon name={v.icon} className="h-7 w-7" />
+                </span>
+                <h3 className="mt-6 font-heading text-xl font-semibold text-brand-white">{v.title}</h3>
+                <p className="mt-3 font-body text-brand-gray">{v.desc}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+        <Reveal delay={200} className="mt-10 flex justify-center">
+          <a
+            href="#contact"
+            className="group inline-flex items-center gap-2 rounded-lg bg-brand-white px-8 py-4 font-heading text-sm font-semibold uppercase tracking-[0.2em] text-brand-black transition hover:bg-brand-gray"
+          >
+            Получить подбор и консультацию
+            <Icon name="arrow" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+          </a>
         </Reveal>
       </div>
     </section>
@@ -490,6 +552,7 @@ export default function App() {
       <Header />
       <main>
         <Hero />
+        <ValueBand />
         <Marquee />
         <Stats />
         <Catalog />

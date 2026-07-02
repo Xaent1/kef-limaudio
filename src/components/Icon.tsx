@@ -14,7 +14,9 @@ export type IconName =
   | "star"
   | "arrow"
   | "quote"
-  | "plus";
+  | "plus"
+  | "support"
+  | "infinity";
 
 const paths: Record<IconName, React.ReactNode> = {
   floor: (
@@ -95,6 +97,17 @@ const paths: Record<IconName, React.ReactNode> = {
     <path d="M7 7h4v6a4 4 0 0 1-4 4v-2a2 2 0 0 0 2-2H7zM15 7h4v6a4 4 0 0 1-4 4v-2a2 2 0 0 0 2-2h-2z" />
   ),
   plus: <path d="M12 5v14M5 12h14" />,
+  support: (
+    <>
+      <path d="M5 12a7 7 0 0 1 14 0" />
+      <rect x="3" y="12" width="3.5" height="7" rx="1.4" />
+      <rect x="17.5" y="12" width="3.5" height="7" rx="1.4" />
+      <path d="M19 19a4 4 0 0 1-4 3h-2" />
+    </>
+  ),
+  infinity: (
+    <path d="M6.5 9a3 3 0 1 0 0 6c1.6 0 2.6-1.2 3.5-3 .9-1.8 1.9-3 3.5-3a3 3 0 1 1 0 6c-1.6 0-2.6-1.2-3.5-3" />
+  ),
 };
 
 export default function Icon({ name, className = "w-6 h-6" }: IconProps) {
